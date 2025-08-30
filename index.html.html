@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Premium | Arul</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --secondary-dark: #16213e;
+            --accent-gold: #d4af37;
+            --accent-purple: #8a2be2;
+            --text-light: #e6e6e6;
+            --text-gray: #b8b8b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: var(--text-light);
+            scroll-behavior: smooth;
+        }
+
+        .display-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar-glass {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0f3460 50%, var(--secondary-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+        }
+
+        .card-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-purple) 100%);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            33% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+
+            66% {
+                transform: translateY(10px) rotate(-2deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="navbar-glass fixed w-full z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-gradient display-font">Arul<span
+                        class="text-accent-gold">.Portfolio</span></div>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-300 hover:text-accent-gold">Home</a>
+                    <a href="#about" class="text-gray-300 hover:text-accent-gold">Tentang</a>
+                    <a href="#services" class="text-gray-300 hover:text-accent-gold">Layanan</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-accent-gold">Portfolio</a>
+                    <a href="#skills" class="text-gray-300 hover:text-accent-gold">Skills</a>
+                    <a href="#funfacts" class="text-gray-300 hover:text-accent-gold">Fun Facts</a>
+                    <a href="#contact" class="text-gray-300 hover:text-accent-gold">Kontak</a>
+                    <a href="#contact" class="text-gray-300 hover:text-accent-gold">People Who Inspire Me</a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center pt-20 relative">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <div
+                        class="inline-block bg-gradient-to-r from-accent-gold to-accent-purple text-primary-dark px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                        Haii, Gw Arul✌️
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 display-font">Discipline in the Ring, Creativity on
+                        the Screen <span class="text-gradient">Tanpa Batas</span> dengan <span
+                            class="text-accent-gold">Inovasi</span></h1>
+                    <p class="text-xl mb-8 text-gray-300 leading-relaxed">
+                        Gua seorang siswa kreator digital yang suka nge-build website premium, ngulik UI/UX, dan
+                        nge-branding.
+                        Selain itu, hobi saya boxing 🥊 — karena bagi saya, disiplin & konsistensi di ring sama
+                        pentingnya
+                        dengan dunia digital.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#portfolio"
+                            class="btn-premium px-8 py-4 rounded-full font-semibold text-white">Jelajahi Karya</a>
+                        <a href="#contact"
+                            class="px-8 py-4 rounded-full font-semibold text-white border border-accent-gold hover:bg-accent-gold hover:text-primary-dark">Konsultasi
+                            Gratis</a>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="floating">
+                        <img src="https://ibb.co.com/4R9nrQN1"><img src="https://i.ibb.co.com/k2ksCdcm/Chat-GPT-Image-22-Agu-2025-09-44-30.png"
+                            alt="Foto Arul" class="rounded-2xl border-2 border-accent-gold/30 shadow-lg" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 display-font">Tentang <span class="text-gradient">Saya</span></h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Perjalanan kreatif saya dimulai dari passion,
+                    berkembang menjadi keahlian profesional.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <img src="https://i.ibb.co.com/xtLKDYVt/Chat-GPT-Image-23-Agu-2025-10-59-13-1.png"alt="Foto Arul"
+                        class="rounded-2xl shadow-xl border-2 border-accent-gold/20" />
+                    <div class="absolute -bottom-6 -left-6 bg-accent-gold text-primary-dark p-4 rounded-xl">
+                        <div class="text-sm font-semibold">Creative Developer</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 display-font"><span class="text-accent-gold">Arul</span> |
+                        @roeellz</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Gw belajar coding dari awal masuk SMK yaitu di <b>SMK TI BAZMA</b>. Passion gw tu ada di bidang
+                        UI/UX,
+                        web development, dan branding, jadi kalau gw bisa, gw bakal nge-build website premium.
+                        Di luar dunia digital, gw juga suka boxing, karena boxing itu kaya gw banget gitu, boxing juga
+                        ngajarin kita
+                        disiplin & mental tahan banting.
+                    </p>
+
+                    <a href="#contact"
+                        class="btn-premium px-8 py-3 rounded-full font-semibold text-white inline-flex items-center">
+                        Mulai Kolaborasi <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fun Facts -->
+    <section id="funfacts" class="py-20 bg-gradient-to-b from-secondary-dark to-primary-dark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 display-font">Fun <span class="text-gradient">Facts</span></h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Hal-hal kecil yang bikin hidup gw tulebih seru dan berwarna (dan mungkin bikin kita nyambung dan
+                    relate juga
+                    😉).
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="stat-card p-6 text-center rounded-2xl">
+                    <i class="fas fa-coffee text-3xl text-accent-gold mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Pecinta Kopi</h3>
+                    <p class="text-gray-400 text-sm">Gw nggak bisa fokus ngoding kalau belum ngopi dulu ☕.</p>
+                </div>
+                <div class="stat-card p-6 text-center rounded-2xl">
+                    <i class="fas fa-moon text-3xl text-accent-purple mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Night Coder</h3>
+                    <p class="text-gray-400 text-sm">Lebih produktif kalau ngerjain sesuatu pas malam sambil ditemnin
+                        musik
+                        santai.</p>
+                </div>
+                <div class="stat-card p-6 text-center rounded-2xl">
+                    <i class="fas fa-dumbbell text-3xl text-accent-gold mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Boxing Enthusiast</h3>
+                    <p class="text-gray-400 text-sm">Disiplin & fokus dari boxing saya bawa juga ke dunia digital,
+                        Inget, lawan pertama lu itu bukan orang lain, tapi rasa malas dan takut di diri sendiri 🥊.
+                    </p>
+                </div>
+                <div class="stat-card p-6 text-center rounded-2xl">
+                    <i class="fas fa-gamepad text-3xl text-accent-purple mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Gamer Santai</h3>
+                    <p class="text-gray-400 text-sm">Suka ngegame genre story & sepak bola 🎮 buat refreshing.</p>
+                </div>
+                <div class="stat-card p-6 text-center rounded-2xl">
+                    <i class="fas fa-headphones text-3xl text-accent-gold mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Musik</h3>
+                    <p class="text-gray-400 text-sm">Musik itu bisa jadi obat buat hati yang lagi kacau, penyemangat pas
+                        lagi drop, mesin waktu yang bikin kita keinget kenangan lama, bahkan bisa jadi temen setia di
+                        tiap momen 🎶.</p>
+                </div>
+                <div class="stat-card p-6 text-center rounded-2xl">
+                    <i class="fas fa-heart text-3xl text-accent-purple mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Setia & Serius</h3>
+                    <p class="text-gray-400 text-sm">Buat gue, komitmen itu bukan main-main. Mau itu soal project,
+                        kerjaan, atau hubungan, kalau udah janji ya harus dijalanin
+                        💙.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6 display-font">Hubungi <span class="text-gradient">Saya</span></h2>
+            <p class="text-gray-400 mb-8">Kalo mau kenalan bisa langsung chat😁!!</p>
+            <a href="https://instagram.com/roeellz" target="_blank"
+                class="btn-premium px-8 py-4 rounded-full text-white font-semibold inline-flex items-center">
+                <i class="fab fa-instagram mr-2"></i> @roeellz
+            </a>
+            <a href="https://wa.me/6289699684837" target="_blank"
+                class="btn-premium px-8 py-4 rounded-full text-white font-semibold inline-flex items-center">
+                <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+            </a>
+
+        </div>
+    </section>
+
+    <!-- People Who Inspire Me -->
+    <section id="people" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6 display-font">
+                People Who <span class="text-gradient">Inspire Me</span>
+            </h2>
+            <p class="text-gray-400 mb-12">Orang-orang terdekat yang selalu jadi support system gue 💙</p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg">
+                    <img src="https://i.ibb.co.com/JWVj0wgn/Chat-GPT-Image-20-Agu-2025-11-52-54.png" alt="Taa" class="w-64 h-64 mx-auto rounded-full mb-4 object-cover">
+                    <h3 class="text-xl font-semibold text-white">Girlfriend</h3>
+                    <p class="text-gray-400 mt-2">
+                        Cewe gua yang baik, lucu, dan cantik. Selalu jadi tempat gue buat cerita dan support dalam segala
+                        hal ✨
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg">
+                    <img src="https://i.ibb.co.com/bgxXV87v/Chat-GPT-Image-29-Agu-2025-20-55-59.png" alt="Friends" class="w-64 h-64 mx-auto rounded-full mb-4 object-cover">
+                    <h3 class="text-xl font-semibold text-white">Friend</h3>
+                    <p class="text-gray-400 mt-2">
+                        Bukan soal darah, tapi soal siapa yang berdiri di samping lo pas lo terpuruk.
+Mereka bukan cuma temen — mereka saudara seumur hidup. 💯.
+                    </p>
+                </div>
+
+                <!-- Card 3 (opsional, bisa tambah ortu, temen lain, mentor, dll) -->
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg">
+                    <img src="https://i.ibb.co.com/Ng00Rq6F/Chat-GPT-Image-23-Agu-2025-11-19-12-1.png" alt="Orang Tua" class="w-64 h-64 mx-auto rounded-full mb-4 object-cover">
+                    <h3 class="text-xl font-semibold text-white">Family</h3>
+                    <p class="text-gray-400 mt-2">
+                        Support system terbesar. Selalu ada di belakang gue biar bisa mandiri tapi tetap merasa didukung
+                        💪
+                    </p>
+                </div>
+
+                <!-- Card 3 (opsional, bisa tambah ortu, temen lain, mentor, dll) -->
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg">
+                    <img src="ortu.jpg" alt="Orang Tua" class="w-64 h-64 mx-auto rounded-full mb-4 object-cover">
+                    <h3 class="text-xl font-semibold text-white">Onty</h3>
+                    <p class="text-gray-400 mt-2">
+                        Support system terbesar. Selalu ada di belakang gue biar bisa mandiri tapi tetap merasa didukung
+                        💪
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>
